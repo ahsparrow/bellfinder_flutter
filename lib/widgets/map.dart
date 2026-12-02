@@ -246,17 +246,33 @@ class MapWidgetState extends State<MapWidget> {
                 towerId: t.towerId,
                 point: LatLng(t.latitude, t.longitude),
                 alignment: const Alignment(0, -1),
-                child: t.unringable
-                    ? towerUnringable
-                    : switch (t.bells) {
-                        <= 3 => tower3,
-                        4 => tower4,
-                        5 => tower5,
-                        6 || 7 => tower6,
-                        8 || 9 => tower8,
-                        10 || 11 => tower10,
-                        _ => tower12,
-                      },
+                child: Stack(
+                  alignment: Alignment.bottomCenter,
+                  children: [
+                    ...[
+                      t.unringable
+                          ? towerUnringable
+                          : switch (t.bells) {
+                              <= 3 => tower3,
+                              4 => tower4,
+                              5 => tower5,
+                              6 || 7 => tower6,
+                              8 || 9 => tower8,
+                              10 || 11 => tower10,
+                              _ => tower12,
+                            },
+                    ],
+                    ...((widget.viewModel.hasVisit(t.towerId))
+                        ? [
+                            Icon(
+                              Icons.verified,
+                              size: IconTheme.of(context).size! * 0.65,
+                              color: Colors.black.withValues(alpha: 0.5),
+                            ),
+                          ]
+                        : []),
+                  ],
+                ),
               ),
             )
             .toList();
