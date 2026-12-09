@@ -247,7 +247,7 @@ class MapWidgetState extends State<MapWidget> {
                 point: LatLng(t.latitude, t.longitude),
                 alignment: const Alignment(0, -1),
                 child: Stack(
-                  alignment: Alignment.bottomCenter,
+                  alignment: Alignment.bottomRight,
                   children: [
                     ...[
                       t.unringable
