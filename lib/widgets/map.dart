@@ -192,6 +192,7 @@ class MapWidgetState extends State<MapWidget> {
             SafeArea(
               child: ExpandableAttributionLayer(
                 alignment: Alignment.bottomLeft,
+                forceInitialExpansionDurationElapse: false,
                 initialExpansionDuration: const Duration(seconds: 3),
                 expandedBuilder: (context) => Text.rich(
                   maxLines: 1,
