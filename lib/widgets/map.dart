@@ -7,6 +7,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_marker_cluster/flutter_map_marker_cluster.dart';
 import 'package:flutter_map_location_marker/flutter_map_location_marker.dart';
 import 'package:flutter_map_vector_tiles/flutter_map_vector_tiles.dart' as vt;
+import 'package:flutter/gestures.dart' show TapGestureRecognizer;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
@@ -188,25 +189,45 @@ class MapWidgetState extends State<MapWidget> {
             _markerLayer,
 
             // Attribution layer
-            RichAttributionWidget(
-              alignment: AttributionAlignment.bottomLeft,
-              showFlutterMapAttribution: false,
-              attributions: [
-                TextSourceAttribution(
-                  'OpenFreeMap',
-                  onTap: () => launchUrl(Uri.parse('https://openfreemap.org')),
-                ),
-                TextSourceAttribution(
-                  'OpenMapTiles',
-                  onTap: () => launchUrl(Uri.parse('https://openmaptiles.org')),
-                ),
-                TextSourceAttribution(
-                  'OpenStreetMap contributors',
-                  onTap: () => launchUrl(
-                    Uri.parse('https://openstreetmap.org/copyright'),
+            SafeArea(
+              child: ExpandableAttributionLayer(
+                alignment: Alignment.bottomLeft,
+                initialExpansionDuration: const Duration(seconds: 3),
+                expandedBuilder: (context) => Text.rich(
+                  maxLines: 1,
+                  softWrap: false,
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: "OpenFreeMap",
+                        style: TextStyle(decoration: TextDecoration.underline),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () =>
+                              launchUrl(Uri.parse('https://openfreemap.org')),
+                      ),
+                      const TextSpan(text: ", "),
+                      TextSpan(
+                        text: "OpenMapTiles",
+                        style: TextStyle(decoration: TextDecoration.underline),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () =>
+                              launchUrl(Uri.parse('https://openmaptiles.org')),
+                      ),
+                      const TextSpan(text: ", "),
+                      TextSpan(
+                        text: "OpenStreetMap",
+                        style: TextStyle(decoration: TextDecoration.underline),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () => launchUrl(
+                            Uri.parse(
+                              'https://www.openstreetmap.org/copyright',
+                            ),
+                          ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
+              ),
             ),
 
             // Location button
