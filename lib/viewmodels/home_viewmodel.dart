@@ -32,6 +32,13 @@ class HomeViewModel extends ChangeNotifier {
   Stream<Position>? positionStream;
   StreamSubscription<Position>? positionStreamSubscription;
 
+  // Initially show map attribution
+  bool showAttribution = true;
+
+  void doneAttribution() {
+    showAttribution = false;
+  }
+
   // Map state
   Future<void> saveMapCenter(
     double latitude,

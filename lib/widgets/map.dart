@@ -140,7 +140,7 @@ class MapWidgetState extends State<MapWidget> {
         final remoteStyle = snapshot.data!.$1;
         final localTheme = snapshot.data!.$2;
 
-        return FlutterMap(
+        final flutterMap = FlutterMap(
           mapController: widget.controller,
           options: MapOptions(
             initialCenter: LatLng(mapCenter.latitude, mapCenter.longitude),
@@ -193,7 +193,9 @@ class MapWidgetState extends State<MapWidget> {
               child: ExpandableAttributionLayer(
                 alignment: Alignment.bottomLeft,
                 forceInitialExpansionDurationElapse: false,
-                initialExpansionDuration: const Duration(seconds: 3),
+                initialExpansionDuration: widget.viewModel.showAttribution
+                    ? const Duration(seconds: 5)
+                    : const Duration(seconds: 0),
                 expandedBuilder: (context) => Text.rich(
                   maxLines: 1,
                   softWrap: false,
@@ -254,6 +256,11 @@ class MapWidgetState extends State<MapWidget> {
             ),
           ],
         );
+
+        // Only show attribution on first run
+        widget.viewModel.doneAttribution();
+
+        return flutterMap;
       },
     );
   }
