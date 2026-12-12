@@ -147,6 +147,7 @@ class MapWidgetState extends State<MapWidget> {
             initialZoom: mapCenter.zoom,
             maxZoom: 19,
             minZoom: 2,
+            backgroundColor: Colors.transparent,
             interactionOptions: InteractionOptions(
               flags: ~(InteractiveFlag.rotate | InteractiveFlag.doubleTapZoom),
             ),
@@ -196,6 +197,10 @@ class MapWidgetState extends State<MapWidget> {
                 initialExpansionDuration: widget.viewModel.showAttribution
                     ? const Duration(seconds: 5)
                     : const Duration(seconds: 0),
+                foregroundColor: Colors.black54,
+                customButtonIconBuilder: (context, isExpanded) => isExpanded
+                    ? Icon(Icons.info_outline, color: Colors.white)
+                    : Icon(Icons.info_outline),
                 expandedBuilder: (context) => Text.rich(
                   maxLines: 1,
                   softWrap: false,
